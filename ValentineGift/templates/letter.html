@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Love Letter ❤️</title>
+    <style>
+        body {
+            background-color: pink;
+            font-family: cursive;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .letter {
+            background: white;
+            margin: 50px auto;
+            padding: 30px;
+            width: 60%;
+            border-radius: 20px;
+            box-shadow: 0 0 20px red;
+        }
+
+        img {
+            width: 150px;
+        }
+
+        .heart-btn {
+            font-size: 30px;
+            background: red;
+            border: none;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        #final {
+            display: none;
+            font-size: 40px;
+            color: red;
+            margin-top: 20px;
+        }
+
+        .heart {
+            position: fixed;
+            color: red;
+            animation: float 5s infinite;
+        }
+
+        @keyframes float {
+            from { transform: translateY(100vh); }
+            to { transform: translateY(-10vh); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="letter">
+    <h2>My Dear Kannu ❤️</h2>
+    <p>
+        Tum meri life ka sabse khoobsurat hissa ho.  
+        maine socha bhee nahi tha mujhe esa pyar mil jayega jo 
+        kabhi mujhse alag na ho .  
+        u know hamari relationship ko 1 year se zyada ho gya aur me ab chahta hu
+        hamara relationship ese hee chalta rahe me tumhara lifetime sath dena chahta hu.  
+        Main hamesha tumhe khush rakhna chahta hoon.
+        I love You yaarrw ❤️
+    </p>
+
+    <img src="{{ url_for('static', filename='teddy.png') }}">
+
+    <br><br>
+
+    <button class="heart-btn" onclick="showLove()">❤️</button>
+
+    <div id="final">
+        <img src="{{ url_for('static', filename='teddy2.png') }}"><br>
+        I LOVE YOU KANNU ❤️
+    </div>
+</div>
+
+<script>
+function showLove() {
+    document.getElementById("final").style.display = "block";
+
+    for (let i = 0; i < 20; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (20 + Math.random() * 30) + "px";
+        document.body.appendChild(heart);
+    }
+}
+</script>
+
+</body>
+</html>
